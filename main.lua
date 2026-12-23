@@ -39,7 +39,7 @@ end
 
 function love.update(dt)
 
-    world:update(dt)
+    
 
     if love.keyboard.isDown("d") then
         player.collider:setX(
@@ -54,9 +54,9 @@ function love.update(dt)
         )
     end
 
-    if player.collider:stay("Ground") then
-        player.isOnGround = true
-    end
+    world:update(dt)
+
+    player.isOnGround = player.collider:enter("Ground") or player.collider:stay("Ground")
 
     if player.collider:exit("Ground") then
         player.isOnGround = false
