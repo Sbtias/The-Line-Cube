@@ -15,7 +15,8 @@ function love.load()
             width = 20,
             height = 10
         },
-        jump_force = -230
+        jump_force = -230,
+        isOnGround = false
     }
 
     player.collider = world:newBSGRectangleCollider(player.x, player.y, player.size.width, player.size.height, 14)
@@ -29,6 +30,8 @@ function love.load()
 
     suelo.collider = world:newRectangleCollider(suelo.x, suelo.y, suelo.size, suelo.size_y)
     suelo.collider:setType('static')
+
+    suelo.collider:setCollisionClass("Ground")
 
 end
 
@@ -46,17 +49,26 @@ function love.update(dt)
         )
     end
 
+    if player.collider:stay("Ground") then
+        player.isOnGround = true
+    end
+
+    if player.collider:exit("Ground") then
+        player.isOnGround = false
+    end
+
     world:update(dt)
 
 end
 
 function love.draw()
+
     world:draw()
-    
+
 end
 
 function love.keypressed(key)
-    if key == 'space' then
+    if key == 'space' and player.isOnGround then
         player.collider:setLinearVelocity(0, player.jump_force)
     end
 end
