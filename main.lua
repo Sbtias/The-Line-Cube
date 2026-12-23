@@ -7,6 +7,8 @@ function love.load()
 
     world = wf.newWorld(0, 500)
 
+    world:addCollisionClass("Ground")
+
     player = {
         x= 150,
         y = 150,
