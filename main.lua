@@ -36,6 +36,9 @@ function love.load()
 end
 
 function love.update(dt)
+
+    world:update(dt)
+
     if love.keyboard.isDown("d") then
         player.collider:setX(
             player.collider:getX() + player.speed * dt
@@ -57,7 +60,7 @@ function love.update(dt)
         player.isOnGround = false
     end
 
-    world:update(dt)
+    
 
 end
 
