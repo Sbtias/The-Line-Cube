@@ -3,8 +3,15 @@
 
 function love.load() 
 
+    -- libreries
+    camera = require("libs.camera")
     wf = require("libs.windfield")
+    sti = require("libs.sti")
+    Level_1 = sti("levels/test.lua")
 
+    -- variables
+
+    cam = camera()
     world = wf.newWorld(0, 500)
 
     world:addCollisionClass("Ground")
@@ -76,14 +83,14 @@ function love.update(dt)
         player.isOnGround = false
     end
 
-    
-    
-
+    cam:lookAt(player.collider:getX(), player.collider:getY())
 end
 
-function love.draw()
-
-    world:draw()
+function love.draw()    
+    cam:attach()
+        Level_1:drawLayer(Level_1.layers["Map"])
+        Level_1:draw()
+    cam:detach()
 
 end
 
