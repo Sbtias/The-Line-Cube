@@ -1,6 +1,4 @@
 
-
-
 function love.load() 
 
     -- libreries
@@ -92,5 +90,9 @@ end
 function love.keypressed(key)
     if key == 'space' and player.isOnGround then
         player.collider:setLinearVelocity(0, player.jump_force)
+    end
+
+    if key == 'e' and key == 'a' then
+        player.collider:setLinearVelocity(-70, 0)
     end
 end
