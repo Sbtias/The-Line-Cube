@@ -17,7 +17,7 @@ function love.load()
             width = 20,
             height = 10
         },
-        jump_force = -230,
+        jump_force = -260,
         isOnGround = false
     }
 
@@ -26,11 +26,13 @@ function love.load()
         y = 150,
         speed = 220,
         size = {
-            width = 20,
-            height = 70
+            width = 30,
+            height = 50
         },
         canJump = false
     }
+
+    enemy_rectangle.controller = world:newRectangleCollider(enemy_rectangle.x, enemy_rectangle.y, enemy_rectangle.size.width, enemy_rectangle.size.height)
 
     player.collider = world:newBSGRectangleCollider(player.x, player.y, player.size.width, player.size.height, 14)
 
@@ -88,5 +90,4 @@ function love.keypressed(key)
     if key == 'space' and player.isOnGround then
         player.collider:setLinearVelocity(0, player.jump_force)
     end
-
 end
