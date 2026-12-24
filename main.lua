@@ -102,6 +102,7 @@ function love.update(dt)
 end
 
 function love.draw()    
+    
     cam:attach()
         world:draw()
         map:drawLayer(map.layers["Map"])
@@ -117,6 +118,7 @@ function love.keypressed(key)
     if key == 'e' then
         if love.keyboard.isDown("a") then
             player.collider:setLinearVelocity(-500, 0)
+
         elseif love.keyboard.isDown("d") then
             player.collider:setLinearVelocity(500, 0)
         end
