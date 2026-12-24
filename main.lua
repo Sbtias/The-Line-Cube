@@ -21,6 +21,17 @@ function love.load()
         isOnGround = false
     }
 
+    enemy_rectangle = {
+        x = 200,
+        y = 150,
+        speed = 220,
+        size = {
+            width = 20,
+            height = 70
+        },
+        canJump = false
+    }
+
     player.collider = world:newBSGRectangleCollider(player.x, player.y, player.size.width, player.size.height, 14)
 
     suelo = {
@@ -63,6 +74,7 @@ function love.update(dt)
     end
 
     
+    
 
 end
 
@@ -76,4 +88,5 @@ function love.keypressed(key)
     if key == 'space' and player.isOnGround then
         player.collider:setLinearVelocity(0, player.jump_force)
     end
+
 end
