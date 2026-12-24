@@ -88,8 +88,8 @@ end
 
 function love.draw()    
     cam:attach()
+        world:draw()
         Level_1:drawLayer(Level_1.layers["Map"])
-        Level_1:draw()
     cam:detach()
 
 end
