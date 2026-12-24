@@ -27,18 +27,18 @@ function love.load()
     }
 
     
-    levels = {}
+    maps = {}
     
-    level_1 = sti("levels/test.lua")
+    map = sti("levels/test.lua")
 
-    if level_1.layers["Map"] then
-        for i, obj in pairs(level_1.layers["Map"].objects) do
+    if map.layers["Map"] then
+        for i, obj in pairs(map.layers["Map"].objects) do
             local collisions_lv1 = world:newRectangleCollider(obj.x, obj.y, obj.width, obj.height)
             collisions_lv1:setType('static')
 
             collisions_lv1:setCollisionClass("Ground")
 
-            table.insert(levels, collisions_lv1)
+            table.insert(maps, collisions_lv1)
         end
     end
     
@@ -70,19 +70,21 @@ function love.update(dt)
 
     player.isOnGround = false
 
-    for _, collision in ipairs(levels) do
+    for _, collision in ipairs(maps) do
         if player.collider:enter("Ground") or player.collider:stay("Ground") then
             player.isOnGround = true
         end
     end
 
     cam:lookAt(player.collider:getX(), player.collider:getY())
+
+    
 end
 
 function love.draw()    
     cam:attach()
         world:draw()
-        level_1:drawLayer(level_1.layers["Map"])
+        map:drawLayer(map.layers["Map"])
     cam:detach()
 
 end
