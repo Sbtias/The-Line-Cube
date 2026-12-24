@@ -51,7 +51,23 @@ end
 
 function love.update(dt)
 
-    
+    local vx, vy = player.collider:getLinearVelocity()
+
+    if vx > 250 then
+        vx = 250
+    elseif vx < -250 then
+        vx = -250
+    end
+
+    if vy > 250 then
+        vy = 250
+    elseif vy < -250 then
+        vy = -250
+    end
+
+
+
+    player.collider:setLinearVelocity(vx, vy)
 
     if love.keyboard.isDown("d") then
         player.collider:setX(
@@ -74,6 +90,10 @@ function love.update(dt)
         if player.collider:enter("Ground") or player.collider:stay("Ground") then
             player.isOnGround = true
         end
+
+        if player.collider:exit("Ground") then
+            player.isOnGround = false
+        end
     end
 
     cam:lookAt(player.collider:getX(), player.collider:getY())
@@ -94,7 +114,19 @@ function love.keypressed(key)
         player.collider:setLinearVelocity(0, player.jump_force)
     end
 
-    if key == 'e' and key == 'a' then
-        player.collider:setLinearVelocity(-70, 0)
+    if key == 'e' then
+        if love.keyboard.isDown("a") then
+            player.collider:setLinearVelocity(-500, 0)
+        elseif love.keyboard.isDown("d") then
+            player.collider:setLinearVelocity(500, 0)
+        end
+    end
+
+    if key == "a" and love.keyboard.isDown("e") then
+        player.collider:setLinearVelocity(-500, 0)
+    end
+
+    if key == "d" and love.keyboard.isDown("e") then
+        player.collider:setLinearVelocity(500, 0)
     end
 end
