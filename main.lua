@@ -21,7 +21,7 @@ function love.load()
         isOnGround = false
     }
 
-    enemy_rectangle = {
+    block_rentagle = {
         x = 200,
         y = 150,
         speed = 220,
@@ -32,7 +32,7 @@ function love.load()
         canJump = false
     }
 
-    enemy_rectangle.controller = world:newRectangleCollider(enemy_rectangle.x, enemy_rectangle.y, enemy_rectangle.size.width, enemy_rectangle.size.height)
+    block_rentagle.controller = world:newRectangleCollider(block_rentagle.x, block_rentagle.y, block_rentagle.size.width, block_rentagle.size.height)
 
     player.collider = world:newBSGRectangleCollider(player.x, player.y, player.size.width, player.size.height, 14)
 
@@ -47,6 +47,7 @@ function love.load()
     suelo.collider:setType('static')
 
     suelo.collider:setCollisionClass("Ground")
+    block_rentagle.controller:setCollisionClass("Ground")
 
 end
 
