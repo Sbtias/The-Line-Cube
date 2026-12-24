@@ -7,7 +7,7 @@ function love.load()
     camera = require("libs.camera")
     wf = require("libs.windfield")
     sti = require("libs.sti")
-    Level_1 = sti("levels/test.lua")
+    
 
     -- variables
 
@@ -28,33 +28,26 @@ function love.load()
         isOnGround = false
     }
 
-    block_rentagle = {
-        x = 200,
-        y = 150,
-        speed = 220,
-        size = {
-            width = 30,
-            height = 50
-        },
-        canJump = false
-    }
+    
+    levels = {}
+    
+    level_1 = sti("levels/test.lua")
 
-    block_rentagle.controller = world:newRectangleCollider(block_rentagle.x, block_rentagle.y, block_rentagle.size.width, block_rentagle.size.height)
+    if level_1.layers["Map"] then
+        for i, obj in pairs(level_1.layers["Map"].objects) do
+            local collisions_lv1 = world:newRectangleCollider(obj.x, obj.y, obj.width, obj.height)
+            collisions_lv1:setType('static')
+
+            collisions_lv1:setCollisionClass("Ground")
+
+            table.insert(levels, collisions_lv1)
+        end
+    end
+    
 
     player.collider = world:newBSGRectangleCollider(player.x, player.y, player.size.width, player.size.height, 14)
-
-    suelo = {
-        x = 100,
-        y = 230,
-        size = 1300,
-        size_y = 5
-    }
-
-    suelo.collider = world:newRectangleCollider(suelo.x, suelo.y, suelo.size, suelo.size_y)
-    suelo.collider:setType('static')
-
-    suelo.collider:setCollisionClass("Ground")
-    block_rentagle.controller:setCollisionClass("Ground")
+    
+    
 
 end
 
@@ -77,10 +70,12 @@ function love.update(dt)
 
     world:update(dt)
 
-    player.isOnGround = player.collider:enter("Ground") or player.collider:stay("Ground")
+    player.isOnGround = false
 
-    if player.collider:exit("Ground") then
-        player.isOnGround = false
+    for _, collision in ipairs(levels) do
+        if player.collider:enter("Ground") or player.collider:stay("Ground") then
+            player.isOnGround = true
+        end
     end
 
     cam:lookAt(player.collider:getX(), player.collider:getY())
@@ -89,7 +84,7 @@ end
 function love.draw()    
     cam:attach()
         world:draw()
-        Level_1:drawLayer(Level_1.layers["Map"])
+        level_1:drawLayer(level_1.layers["Map"])
     cam:detach()
 
 end
